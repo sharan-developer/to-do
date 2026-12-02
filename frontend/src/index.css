@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Color system: HSL triplets so Tailwind opacity modifiers (bg-accent/10) work. */
+:root {
+  --bg: 220 14% 97%;
+  --surface: 0 0% 100%;
+  --surface-2: 220 14% 95%;
+  --border: 220 13% 90%;
+  --fg: 224 20% 12%;
+  --muted: 220 9% 44%;
+  --accent: 245 70% 58%;
+  --accent-fg: 0 0% 100%;
+  --danger: 0 70% 50%;
+  --success: 152 60% 34%;
+  --warning: 32 90% 42%;
+  --shadow: 224 30% 20%;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 225 15% 8%;
+  --surface: 225 14% 11%;
+  --surface-2: 225 13% 15%;
+  --border: 225 12% 20%;
+  --fg: 220 14% 94%;
+  --muted: 220 9% 62%;
+  --accent: 245 85% 70%;
+  --accent-fg: 225 15% 8%;
+  --danger: 0 75% 62%;
+  --success: 152 55% 50%;
+  --warning: 36 90% 58%;
+  --shadow: 0 0% 0%;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection { background: hsl(var(--accent) / 0.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
