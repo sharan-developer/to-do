@@ -1,4 +1,4 @@
-# Premium To-Do App
+# Premium To-Do App using React and Spring Boot
 
 React + Tailwind frontend, Spring Boot 3 + MySQL backend, JWT auth.
 
